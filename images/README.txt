@@ -1,0 +1,1 @@
+Place PNG/JPG assets here. Suggested names:\n- plot.png\n- can.png\n- yusuf.png\n- yavuz.png\n- about-hero.png\n\nGuidelines:\n- Use square 800x800px for member images (centered faces).\n- Keep file sizes under ~300KB for fast loading.\n- Transparent PNG works well for round crop.\n- about-hero.png recommended 1600x1200 or 1920x1080.\n

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sergüzeşt - Alternative Rock Band</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700;900&family=Roboto:wght@300;400;500&family=Creepster&family=Nosifer&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="lightning-bolt"></div>
+            <h2>Sergüzeşt</h2>
+        </div>
+    </div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">Sergüzeşt</span>
+                <div class="logo-spark"></div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">HOME</a></li>
+                <li><a href="#about" class="nav-link">ABOUT</a></li>
+                <li><a href="#music" class="nav-link">MUSIC</a></li>
+                <li><a href="#merch" class="nav-link">MERCH</a></li>
+                <li><a href="#tour" class="nav-link">TOUR</a></li>
+                <li><a href="#contact" class="nav-link">CONTACT</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="electric-grid"></div>
+            <div class="floating-particles"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="glitch" data-text="Sergüzeşt">Sergüzeşt</span>
+            </h1>
+            <p class="hero-subtitle">MELANCHOLIC ALTERNATIVE ROCK</p>
+            <div class="hero-buttons">
+                <button class="cta-button primary" onclick="scrollToSection('music')">
+                    <span>LISTEN NOW</span>
+                    <div class="button-spark"></div>
+                </button>
+                <button class="cta-button secondary" onclick="scrollToSection('merch')">
+                    <span>SHOP MERCH</span>
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">ABOUT THE BAND</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 class="about-subtitle">Sergüzeşt</h3>
+                    <p class="about-lead">Melankolinin içinden doğan, şehir ışıklarının altında yankılanan şarkılar. İçimize çöken sessizliğin sesi.</p>
+                    <div class="about-tags">
+                        <span class="tag">Alternative</span>
+                        <span class="tag">Post-Rock</span>
+                        <span class="tag">Grunge</span>
+                        <span class="tag">Melancholy</span>
+                    </div>
+                    <blockquote class="about-quote">“Karanlıkta bile parlayan şey, insanın içindeki kırılgan ışıktır.
+                        -kemal”</blockquote>
+                    <div class="about-stats">
+                        <div class="stat"><span class="stat-number">3</span><span class="stat-label">Yayın</span></div>
+                        <div class="stat"><span class="stat-number">47</span><span class="stat-label">Sahne</span></div>
+                        <div class="stat"><span class="stat-number">∞</span><span class="stat-label">Yankı</span></div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="about-art">
+                        <img class="about-art-image" src="images/muse.png" alt="Sergüzeşt" />
+                        <div class="noise"></div>
+                        <div class="vignette"></div>
+                        <div class="tear"></div>
+                        <span class="about-art-text">sergüzeşt</span>
+                    </div>
+                </div>
+            </div>
+            <div class="members-block">
+                <h3 class="members-subtitle">Band Members</h3>
+                <div class="band-members">
+                    <div class="member">
+                            <div class="member-image" data-image="images/plot.jpeg"></div>
+                        <h3> Plot</h3>
+                        <p>Lead Vocals & Guitar</p>
+                    </div>
+                    <div class="member">
+                        <div class="member-image" data-image="images/can.png"></div>
+                        <h3>Can</h3>
+                        <p>Bass Guitar</p>
+                    </div>
+                    <div class="member">
+                        <div class="member-image" data-image="images/yusuf.png"></div>
+                        <h3>Yusuf</h3>
+                        <p>Drums</p>
+                    </div>
+                    <div class="member">
+                        <div class="member-image" data-image="images/yavuz.png"></div>
+                        <h3>Yavuz</h3>
+                        <p>Keyboard & Synth</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="music" class="music">
+        <div class="container">
+            <h2 class="section-title">LATEST TRACKS</h2>
+            <div class="music-player">
+                <div class="album-art">
+                    <div class="vinyl-record" id="vinyl-record">
+                        <div class="vinyl-center">
+                            <button class="play-pause-btn" id="playPauseBtn">
+                                <span class="play-icon">▶</span>
+                                <span class="pause-icon">⏸</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="player-controls">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                            <div class="progress-handle" id="progressHandle"></div>
+                        </div>
+                        <div class="time-display">
+                            <span id="currentTime">0:00</span> / <span id="totalTime">0:00</span>
+                        </div>
+                        <div class="volume-control">
+                            <span>🔊</span>
+                            <input type="range" id="volumeSlider" min="0" max="100" value="70">
+                        </div>
+                    </div>
+                </div>
+                <div class="track-list">
+                    <div class="track active" data-track="1" data-src="music/cart.mp3">
+                        <span class="track-number">01</span>
+                        <span class="track-name">Cart</span>
+                        <span class="track-duration">3:45</span>
+                        <button class="track-play-btn">▶</button>
+                    </div>
+                    <div class="track" data-track="2" data-src="music/curt.mp3">
+                        <span class="track-number">02</span>
+                        <span class="track-name">Curt</span>
+                        <span class="track-duration">4:12</span>
+                        <button class="track-play-btn">▶</button>
+                    </div>
+                    <div class="track" data-track="3" data-src="music/serguzest.mp3">
+                        <span class="track-number">03</span>
+                        <span class="track-name">Sergüzeşt</span>
+                        <span class="track-duration">3:58</span>
+                        <button class="track-play-btn">▶</button>
+                    </div>
+                    <div class="track" data-track="4" data-src="music/babaproxl.mp3">
+                        <span class="track-number">04</span>
+                        <span class="track-name">Babaproxl</span>
+                        <span class="track-duration">4:33</span>
+                        <button class="track-play-btn">▶</button>
+                    </div>
+                </div>
+                
+                <audio id="audioPlayer" preload="metadata">
+                    <source src="" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+        </div>
+    </section>
+
+    <section id="merch" class="merch">
+        <div class="container">
+            <h2 class="section-title">OFFICIAL MERCHANDISE</h2>
+            <div class="merch-grid">
+                <div class="merch-item" data-product="tshirt">
+                    <div class="merch-image">
+                        <div class="product-placeholder tshirt-placeholder"></div>
+                        <div class="merch-overlay">
+                            <button class="quick-view-btn">QUICK VIEW</button>
+                        </div>
+                    </div>
+                    <div class="merch-info">
+                        <h3>Sergüzeşt band tshirt</h3>
+                        <p class="price">$25.99</p>
+                        <button class="add-to-cart" data-product="tshirt" data-price="25.99">ADD TO CART</button>
+                    </div>
+                </div>
+                
+                <div class="merch-item" data-product="hoodie">
+                    <div class="merch-image">
+                        <div class="product-placeholder hoodie-placeholder"></div>
+                        <div class="merch-overlay">
+                            <button class="quick-view-btn">QUICK VIEW</button>
+                        </div>
+                    </div>
+                    <div class="merch-info">
+                        <h3>Hoodie</h3>
+                        <p class="price">$45.99</p>
+                        <button class="add-to-cart" data-product="hoodie" data-price="45.99">ADD TO CART</button>
+                    </div>
+                </div>
+                
+                <div class="merch-item" data-product="poster">
+                    <div class="merch-image">
+                        <div class="product-placeholder poster-placeholder"></div>
+                        <div class="merch-overlay">
+                            <button class="quick-view-btn">QUICK VIEW</button>
+                        </div>
+                    </div>
+                    <div class="merch-info">
+                        <h3>sarkiyla alakali poster</h3>
+                        <p class="price">$15.99</p>
+                        <button class="add-to-cart" data-product="poster" data-price="15.99">ADD TO CART</button>
+                    </div>
+                </div>
+                
+                <div class="merch-item" data-product="vinyl">
+                    <div class="merch-image">
+                        <div class="product-placeholder vinyl-placeholder"></div>
+                        <div class="merch-overlay">
+                            <button class="quick-view-btn">QUICK VIEW</button>
+                        </div>
+                    </div>
+                    <div class="merch-info">
+                        <h3>yapay amcik</h3>
+                        <p class="price">$29.99</p>
+                        <button class="add-to-cart" data-product="vinyl" data-price="29.99">ADD TO CART</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="cart-sidebar" class="cart-sidebar">
+            <div class="cart-header">
+                <h3>SHOPPING CART</h3>
+                <button id="close-cart" class="close-cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Total: $<span id="cart-total">0.00</span></strong>
+                </div>
+                <button class="checkout-btn">CHECKOUT</button>
+            </div>
+        </div>
+        <div id="cart-icon" class="cart-icon">
+            <span class="cart-count" id="cart-count">0</span>
+            🛒
+        </div>
+    </section>
+
+    <section id="tour" class="tour">
+        <div class="container">
+            <h2 class="section-title">UPCOMING SHOWS</h2>
+            <div class="tour-dates">
+                <div class="tour-date">
+                    <div class="date">
+                        <span class="month">OCT</span>
+                        <span class="day">15</span>
+                    </div>
+                    <div class="venue">
+                        <h3>Royal Albert Hall (eric clapton babanin ugrak mekani)</h3>
+                        <p>London, UK</p>
+                    </div>
+                    <button class="ticket-btn">TICKETS</button>
+                </div>
+                
+                <div class="tour-date">
+                    <div class="date">
+                        <span class="month">OCT</span>
+                        <span class="day">22</span>
+                    </div>
+                    <div class="venue">
+                        <h3>Deu amfi</h3>
+                        <p>İzmir, TR</p>
+                    </div>
+                    <button class="ticket-btn">TICKETS</button>
+                </div>
+                
+                <div class="tour-date">
+                    <div class="date">
+                        <span class="month">NOV</span>
+                        <span class="day">05</span>
+                    </div>
+                    <div class="venue">
+                        <h3>The Cherry Striptease Club</h3>
+                        <p>Chicago, IL</p>
+                    </div>
+                    <button class="ticket-btn">TICKETS</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">GET IN TOUCH</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>BOOKING & INQUIRIES</h3>
+                    <p>📧 booking@serguzest.com</p>
+                    <p>📱 +90 (555) 123-3244</p>
+                    
+                    <div class="social-links">
+                        <a href="https://open.spotify.com/intl-tr/artist/12Chz98pHFMPJEknJQMWvI" target="_blank" class="social-link">🎵 Spotify</a>
+                        <a href="a" target="_blank" class="social-link">📘 Facebook</a>
+                        <a href="a" target="_blank" class="social-link">📷 Instagram</a>
+                        <a href="https://x.com/ZBrownCEO" target="_blank" class="social-link">🐦 Twitter</a>
+                        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="social-link">📺 YouTube</a>
+                    </div>
+                </div>
+                
+                <form class="contact-form">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="submit-btn">SEND MESSAGE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Sergüzeşt. All rights reserved. | Kemal baba yapmistir biat edin.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -11,23 +11,24 @@
     <div id="loading-screen">
         <div class="loader">
             <div class="lightning-bolt"></div>
-            <h2>Sergüzeşt</h2>
+            <img src="images/logo.png" alt="Sergüzeşt" class="loading-logo" onerror="this.style.display='none'" />
         </div>
     </div>
     <nav class="navbar">
         <div class="nav-container">
             <div class="logo">
-                <span class="logo-text">Sergüzeşt</span>
+                <img src="images/logo.png" alt="Sergüzeşt" class="logo-img" onerror="this.style.display='none'"/>
+                <span class="logo-text sr-only">Sergüzeşt</span>
                 <div class="logo-spark"></div>
             </div>
             <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">HOME</a></li>
-                <li><a href="#about" class="nav-link">ABOUT</a></li>
-                <li><a href="#music" class="nav-link">MUSIC</a></li>
-                <li><a href="#merch" class="nav-link">MERCH</a></li>
-                <li><a href="#tour" class="nav-link">TOUR</a></li>
-                <li><a href="#contact" class="nav-link">CONTACT</a></li>
+                <li><a href="#home" class="nav-link" data-i18n="nav.home">HOME</a></li>
+                <li><a href="#about" class="nav-link" data-i18n="nav.about">ABOUT</a></li>
+                <li><a href="#music" class="nav-link" data-i18n="nav.music">MUSIC</a></li>
+                <li><a href="#tour" class="nav-link" data-i18n="nav.tour">TOUR</a></li>
+                <li><a href="#contact" class="nav-link" data-i18n="nav.contact">CONTACT</a></li>
             </ul>
+            <div id="lang-toggle" class="lang-toggle" title="Change language">🇺🇸</div>
             <div class="hamburger">
                 <span></span>
                 <span></span>
@@ -43,17 +44,15 @@
         </div>
         <div class="hero-content">
             <h1 class="hero-title">
-                <span class="glitch" data-text="Sergüzeşt">Sergüzeşt</span>
+                <img src="images/logo.png" alt="Sergüzeşt" class="hero-logo" onerror="this.style.display='none'" />
             </h1>
-            <p class="hero-subtitle">MELANCHOLIC ALTERNATIVE ROCK</p>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">MELANCHOLIC ALTERNATIVE ROCK</p>
             <div class="hero-buttons">
                 <button class="cta-button primary" onclick="scrollToSection('music')">
-                    <span>LISTEN NOW</span>
+                    <span data-i18n="btn.listen">LISTEN NOW</span>
                     <div class="button-spark"></div>
                 </button>
-                <button class="cta-button secondary" onclick="scrollToSection('merch')">
-                    <span>SHOP MERCH</span>
-                </button>
+                <!-- Shop removed temporarily -->
             </div>
         </div>
         <div class="scroll-indicator">
@@ -63,7 +62,7 @@
 
     <section id="about" class="about">
         <div class="container">
-            <h2 class="section-title">ABOUT THE BAND</h2>
+            <h2 class="section-title" data-i18n="section.about.title">ABOUT THE BAND</h2>
             <div class="about-content">
                 <div class="about-text">
                     <h3 class="about-subtitle">Sergüzeşt</h3>
@@ -84,36 +83,36 @@
                 </div>
                 <div class="about-visual">
                     <div class="about-art">
-                        <img class="about-art-image" src="images/muse.png" alt="Sergüzeşt" />
+                        <img class="about-art-image" src="images/muse.jpeg" />
                         <div class="noise"></div>
                         <div class="vignette"></div>
                         <div class="tear"></div>
-                        <span class="about-art-text">sergüzeşt</span>
+                        
                     </div>
                 </div>
             </div>
             <div class="members-block">
-                <h3 class="members-subtitle">Band Members</h3>
+                <h3 class="members-subtitle" data-i18n="section.members.title">Band Members</h3>
                 <div class="band-members">
                     <div class="member">
                             <div class="member-image" data-image="images/plot.jpeg"></div>
                         <h3> Plot</h3>
-                        <p>Lead Vocals & Guitar</p>
+                        <p data-i18n="member.plot">Lead Vocals & Guitar</p>
                     </div>
                     <div class="member">
-                        <div class="member-image" data-image="images/can.png"></div>
+                        <div class="member-image" data-image="images/can.jpeg"></div>
                         <h3>Can</h3>
-                        <p>Bass Guitar</p>
+                        <p data-i18n="member.can">Bass Guitar</p>
                     </div>
                     <div class="member">
-                        <div class="member-image" data-image="images/yusuf.png"></div>
+                        <div class="member-image" data-image="images/yusuf.jpeg"></div>
                         <h3>Yusuf</h3>
-                        <p>Drums</p>
+                        <p data-i18n="member.yusuf">Drums</p>
                     </div>
                     <div class="member">
-                        <div class="member-image" data-image="images/yavuz.png"></div>
+                        <div class="member-image" data-image="images/yavuz.jpeg"></div>
                         <h3>Yavuz</h3>
-                        <p>Keyboard & Synth</p>
+                        <p data-i18n="member.yavuz">Keyboard & Synth</p>
                     </div>
                 </div>
             </div>
@@ -122,7 +121,7 @@
 
     <section id="music" class="music">
         <div class="container">
-            <h2 class="section-title">LATEST TRACKS</h2>
+            <h2 class="section-title" data-i18n="section.music.title">LATEST TRACKS</h2>
             <div class="music-player">
                 <div class="album-art">
                     <div class="vinyl-record" id="vinyl-record">
@@ -148,18 +147,19 @@
                     </div>
                 </div>
                 <div class="track-list">
-                    <div class="track active" data-track="1" data-src="music/cart.mp3">
+                    <div class="track active" data-track="1" data-src="music/yalanvekurmaca.mpeg">
                         <span class="track-number">01</span>
-                        <span class="track-name">Cart</span>
-                        <span class="track-duration">3:45</span>
+                        <span class="track-name">Yalan ve Kurmaca</span>
+                        <span class="track-duration">4.29</span>
                         <button class="track-play-btn">▶</button>
                     </div>
-                    <div class="track" data-track="2" data-src="music/curt.mp3">
+                    <div class="track" data-track="2" data-src="music/cart.mp3">
                         <span class="track-number">02</span>
-                        <span class="track-name">Curt</span>
-                        <span class="track-duration">4:12</span>
+                        <span class="track-name">Arsız Viyolinler</span>
+                        <span class="track-duration">4.09</span>
                         <button class="track-play-btn">▶</button>
                     </div>
+                    <!--
                     <div class="track" data-track="3" data-src="music/serguzest.mp3">
                         <span class="track-number">03</span>
                         <span class="track-name">Sergüzeşt</span>
@@ -172,6 +172,7 @@
                         <span class="track-duration">4:33</span>
                         <button class="track-play-btn">▶</button>
                     </div>
+                    -->
                 </div>
                 
                 <audio id="audioPlayer" preload="metadata">
@@ -182,9 +183,10 @@
         </div>
     </section>
 
+    <!--
     <section id="merch" class="merch">
         <div class="container">
-            <h2 class="section-title">OFFICIAL MERCHANDISE</h2>
+            <h2 class="section-title" data-i18n="section.merch.title">OFFICIAL MERCHANDISE</h2>
             <div class="merch-grid">
                 <div class="merch-item" data-product="tshirt">
                     <div class="merch-image">
@@ -194,9 +196,9 @@
                         </div>
                     </div>
                     <div class="merch-info">
-                        <h3>Sergüzeşt band tshirt</h3>
+                        <h3 data-i18n="merch.tshirt.name">Sergüzeşt band tshirt</h3>
                         <p class="price">$25.99</p>
-                        <button class="add-to-cart" data-product="tshirt" data-price="25.99">ADD TO CART</button>
+                        <button class="add-to-cart" data-product="tshirt" data-price="25.99" data-i18n="btn.add_to_cart">ADD TO CART</button>
                     </div>
                 </div>
                 
@@ -208,9 +210,9 @@
                         </div>
                     </div>
                     <div class="merch-info">
-                        <h3>Hoodie</h3>
+                        <h3 data-i18n="merch.hoodie.name">Hoodie</h3>
                         <p class="price">$45.99</p>
-                        <button class="add-to-cart" data-product="hoodie" data-price="45.99">ADD TO CART</button>
+                        <button class="add-to-cart" data-product="hoodie" data-price="45.99" data-i18n="btn.add_to_cart">ADD TO CART</button>
                     </div>
                 </div>
                 
@@ -222,9 +224,9 @@
                         </div>
                     </div>
                     <div class="merch-info">
-                        <h3>sarkiyla alakali poster</h3>
+                        <h3 data-i18n="merch.poster.name">sarkiyla alakali poster</h3>
                         <p class="price">$15.99</p>
-                        <button class="add-to-cart" data-product="poster" data-price="15.99">ADD TO CART</button>
+                        <button class="add-to-cart" data-product="poster" data-price="15.99" data-i18n="btn.add_to_cart">ADD TO CART</button>
                     </div>
                 </div>
                 
@@ -236,9 +238,9 @@
                         </div>
                     </div>
                     <div class="merch-info">
-                        <h3>yapay amcik</h3>
+                        <h3 data-i18n="merch.vinyl.name">Vinyl</h3>
                         <p class="price">$29.99</p>
-                        <button class="add-to-cart" data-product="vinyl" data-price="29.99">ADD TO CART</button>
+                        <button class="add-to-cart" data-product="vinyl" data-price="29.99" data-i18n="btn.add_to_cart">ADD TO CART</button>
                     </div>
                 </div>
             </div>
@@ -246,7 +248,7 @@
         
         <div id="cart-sidebar" class="cart-sidebar">
             <div class="cart-header">
-                <h3>SHOPPING CART</h3>
+                <h3 data-i18n="cart.header">SHOPPING CART</h3>
                 <button id="close-cart" class="close-cart">&times;</button>
             </div>
             <div class="cart-items" id="cart-items">
@@ -256,7 +258,7 @@
                 <div class="cart-total">
                     <strong>Total: $<span id="cart-total">0.00</span></strong>
                 </div>
-                <button class="checkout-btn">CHECKOUT</button>
+                <button class="checkout-btn" data-i18n="btn.checkout">CHECKOUT</button>
             </div>
         </div>
         <div id="cart-icon" class="cart-icon">
@@ -264,10 +266,11 @@
             🛒
         </div>
     </section>
+    -->
 
     <section id="tour" class="tour">
         <div class="container">
-            <h2 class="section-title">UPCOMING SHOWS</h2>
+            <h2 class="section-title" data-i18n="section.tour.title">UPCOMING SHOWS</h2>
             <div class="tour-dates">
                 <div class="tour-date">
                     <div class="date">
@@ -310,12 +313,12 @@
 
     <section id="contact" class="contact">
         <div class="container">
-            <h2 class="section-title">GET IN TOUCH</h2>
+            <h2 class="section-title" data-i18n="section.contact.title">GET IN TOUCH</h2>
             <div class="contact-content">
                 <div class="contact-info">
-                    <h3>BOOKING & INQUIRIES</h3>
-                    <p>📧 booking@serguzest.com</p>
-                    <p>📱 +90 (555) 123-3244</p>
+                    <h3 data-i18n="contact.booking">BOOKING & INQUIRIES</h3>
+                    <p data-i18n="contact.email">📧 booking@serguzest.com</p>
+                    <p data-i18n="contact.phone">📱 +90 (555) 123-3244</p>
                     
                     <div class="social-links">
                         <a href="https://open.spotify.com/intl-tr/artist/12Chz98pHFMPJEknJQMWvI" target="_blank" class="social-link">🎵 Spotify</a>
@@ -327,10 +330,10 @@
                 </div>
                 
                 <form class="contact-form">
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email" required>
-                    <textarea placeholder="Your Message" rows="5" required></textarea>
-                    <button type="submit" class="submit-btn">SEND MESSAGE</button>
+                    <input type="text" placeholder="Your Name" required data-i18n-placeholder="contact.name.placeholder">
+                    <input type="email" placeholder="Your Email" required data-i18n-placeholder="contact.email.placeholder">
+                    <textarea placeholder="Your Message" rows="5" required data-i18n-placeholder="contact.message.placeholder"></textarea>
+                    <button type="submit" class="submit-btn" data-i18n="btn.send_message">SEND MESSAGE</button>
                 </form>
             </div>
         </div>
@@ -338,7 +341,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2025 Sergüzeşt. All rights reserved. | Kemal baba yapmistir biat edin.</p>
+            <p data-i18n="footer.copy">&copy; 2025 Sergüzeşt. All rights reserved. | Kemal baba yapmistir biat edin.</p>
         </div>
     </footer>
 

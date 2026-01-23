@@ -16,11 +16,12 @@ document.addEventListener('DOMContentLoaded', function() {
     initNavigation();
     initAnimations();
     initMusicPlayer();
-    initShoppingCart();
+    // initShoppingCart(); // disabled temporarily
     initContactForm();
     initScrollEffects();
     initParticleSystem();
     initMemberImages(); 
+    initLanguageSelector();
     
     
     setTimeout(() => {
@@ -30,6 +31,147 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }, 2500);
 });
+
+function initLanguageSelector() {
+    const LANG_KEY = 'site_lang';
+    const defaultLang = localStorage.getItem(LANG_KEY) || 'tr';
+    const toggle = document.getElementById('lang-toggle');
+
+    const translations = {
+        en: {
+            'nav.home': 'HOME',
+            'nav.about': 'ABOUT',
+            'nav.music': 'MUSIC',
+            'nav.merch': 'MERCH',
+            'nav.tour': 'TOUR',
+            'nav.contact': 'CONTACT',
+            'hero.subtitle': 'MELANCHOLIC ALTERNATIVE ROCK',
+            'btn.listen': 'LISTEN NOW',
+            'btn.shop': 'SHOP MERCH',
+            'section.about.title': 'ABOUT THE BAND',
+            'section.music.title': 'LATEST TRACKS',
+            'section.merch.title': 'OFFICIAL MERCHANDISE',
+            'section.tour.title': 'UPCOMING SHOWS',
+            'section.contact.title': 'GET IN TOUCH',
+            'merch.tshirt.name': 'Sergüzeşt band tshirt',
+            'merch.hoodie.name': 'Hoodie',
+            'merch.poster.name': 'sarkiyla alakali poster',
+            'merch.vinyl.name': 'Vinyl',
+            'btn.add_to_cart': 'ADD TO CART',
+            'btn.quick_view': 'QUICK VIEW',
+            'cart.header': 'SHOPPING CART',
+            'btn.checkout': 'CHECKOUT',
+            'contact.booking': 'BOOKING & INQUIRIES',
+            'contact.email': '📧 booking@serguzest.com',
+            'contact.phone': '📱 +90 (555) 123-3244',
+            'contact.name.placeholder': 'Your Name',
+            'contact.email.placeholder': 'Your Email',
+            'contact.message.placeholder': 'Your Message',
+            'btn.send_message': 'SEND MESSAGE',
+            'footer.copy': '© 2025 Sergüzeşt. All rights reserved. | Kemal baba yapmistir biat edin.'
+        },
+        tr: {
+            'nav.home': 'ANASAYFA',
+            'nav.about': 'HAKKINDA',
+            'nav.music': 'MÜZİK',
+            'nav.merch': 'ÜRÜNLER',
+            'nav.tour': 'TUR',
+            'nav.contact': 'İLETİŞİM',
+            'hero.subtitle': 'MELANKOLİK ALTERNATİF ROCK',
+            'btn.listen': 'DİNLE',
+            'btn.shop': 'MAĞAZA',
+            'section.about.title': 'GRUP HAKKINDA',
+            'section.music.title': 'SON PARÇALAR',
+            'section.merch.title': 'RESMİ ÜRÜNLER',
+            'section.tour.title': 'YAKLAŞAN GÖSTERİLER',
+            'section.contact.title': 'İLETİŞİME GEÇİN',
+            'merch.tshirt.name': 'Sergüzeşt band tişörtü',
+            'merch.hoodie.name': 'Kapüşonlu Sweatshirt',
+            'merch.poster.name': 'şarkıyla alakalı poster',
+            'merch.vinyl.name': 'Plak',
+            'btn.add_to_cart': 'SEPETE EKLE',
+            'btn.quick_view': 'HIZLI BAKIŞ',
+            'cart.header': 'SEPET',
+            'btn.checkout': 'SATIN AL',
+            'contact.booking': 'REZERVASYON & SORULAR',
+            'contact.email': '📧 booking@serguzest.com',
+            'contact.phone': '📱 +90 (555) 123-3244',
+            'contact.name.placeholder': 'Adınız',
+            'contact.email.placeholder': 'E-posta',
+            'contact.message.placeholder': 'Mesajınız',
+            'btn.send_message': 'GÖNDER',
+            'footer.copy': '© 2025 Sergüzeşt. Tüm hakları saklıdır.'
+        }
+    };
+
+        // member role translations
+        // keys: member.<shortname>
+        translations.en = Object.assign({}, translations.en, {
+            'member.plot': 'Lead Vocals & Guitar',
+
+            'section.members.title': 'Band Members',
+            'member.can': 'Bass Guitar',
+            'member.yusuf': 'Drums',
+            'member.yavuz': 'Keyboard & Synth'
+        });
+
+        translations.tr = Object.assign({}, translations.tr, {
+            'member.plot': 'Vokal & Gitar',
+            'section.members.title': 'Grup Üyeleri',
+            'member.can': 'Bas Gitar',
+            'member.yusuf': 'Davul',
+            'member.yavuz': 'Klavye & Synth'
+        });
+
+        // month abbreviation translations (maps visible text -> translated text)
+        const monthTranslations = {
+            en: {
+                'OCT': 'OCT',
+                'NOV': 'NOV'
+            },
+            tr: {
+                'OCT': 'EKİ',
+                'NOV': 'KAS'
+            }
+        };
+
+    function applyTranslations(lang) {
+        const map = translations[lang] || {};
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (map[key]) el.textContent = map[key];
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (map[key]) el.placeholder = map[key];
+        });
+
+            // translate month abbreviations in tour dates
+            const monthMap = monthTranslations[lang] || {};
+            document.querySelectorAll('.month').forEach(el => {
+                const txt = el.textContent.trim().toUpperCase();
+                if (monthMap[txt]) el.textContent = monthMap[txt];
+            });
+
+        // Update product display names used by cart
+        window._i18n_map = map;
+
+        if (toggle) toggle.textContent = (lang === 'tr') ? '🇹🇷' : '🇺🇸';
+        localStorage.setItem(LANG_KEY, lang);
+    }
+
+    // click toggles between en and tr
+    if (toggle) {
+        toggle.addEventListener('click', () => {
+            const current = localStorage.getItem(LANG_KEY) || 'en';
+            const next = current === 'tr' ? 'en' : 'tr';
+            applyTranslations(next);
+        });
+    }
+
+    // set initial language
+    applyTranslations(defaultLang);
+}
 
 
 function initNavigation() {
@@ -68,11 +210,31 @@ function initNavigation() {
     
     window.addEventListener('scroll', () => {
         const navbar = document.querySelector('.navbar');
+        if (!navbar) return;
+
+        // use CSS root background color variable and apply subtle transparency
+        const rootStyle = getComputedStyle(document.documentElement);
+        let baseColor = rootStyle.getPropertyValue('--dark-bg') || '#380008';
+        baseColor = baseColor.trim();
+
+        function hexToRgba(hex, alpha) {
+            if (!hex) return `rgba(56,0,8,${alpha})`;
+            hex = hex.replace('#', '');
+            if (hex.length === 3) {
+                hex = hex.split('').map(c => c + c).join('');
+            }
+            const bigint = parseInt(hex, 16);
+            const r = (bigint >> 16) & 255;
+            const g = (bigint >> 8) & 255;
+            const b = bigint & 255;
+            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        }
+
         if (window.scrollY > 100) {
-            navbar.style.background = 'rgba(10, 10, 10, 0.98)';
-            navbar.style.backdropFilter = 'blur(20px)';
+            navbar.style.background = hexToRgba(baseColor, 0.86);
+            navbar.style.backdropFilter = 'blur(18px)';
         } else {
-            navbar.style.background = 'rgba(10, 10, 10, 0.95)';
+            navbar.style.background = hexToRgba(baseColor, 0.75);
             navbar.style.backdropFilter = 'blur(10px)';
         }
     });
@@ -452,6 +614,16 @@ function initShoppingCart() {
             'poster': 'Fading Echoes Poster',
             'vinyl': 'Silent Screams Vinyl'
         };
+        // prefer i18n map if available
+        if (window._i18n_map) {
+            const map = {
+                'tshirt': window._i18n_map['merch.tshirt.name'],
+                'hoodie': window._i18n_map['merch.hoodie.name'],
+                'poster': window._i18n_map['merch.poster.name'],
+                'vinyl': window._i18n_map['merch.vinyl.name']
+            };
+            return map[productName] || displayNames[productName] || productName;
+        }
         return displayNames[productName] || productName;
     }
 
@@ -725,7 +897,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const buttons = document.querySelectorAll('button, .nav-link');
     buttons.forEach(button => {
         button.addEventListener('mouseenter', () => {
-            button.style.filter = 'drop-shadow(0 0 10px rgba(107, 91, 149, 0.4))';
+            button.style.filter = 'drop-shadow(0 0 10px rgba(126, 75, 126, 0.4))';
         });
         
         button.addEventListener('mouseleave', () => {
